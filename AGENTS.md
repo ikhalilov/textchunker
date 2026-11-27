@@ -17,6 +17,27 @@ This file contains a compact, **actionable** guide that helps future OpenCode ag
 
 ---
 
+## Research Before Adding a Feature
+
+When adding a feature, first search for the recommended approach online instead of
+inventing a custom solution. Prefer sources in this order:
+
+1. **Microsoft documentation first** — `learn.microsoft.com` (official .NET / ASP.NET Core
+   documentation, API reference, and "breaking changes" notes). If the framework already
+   provides the capability (a configuration provider, options binding, middleware, etc.),
+   use the documented built-in mechanism instead of a custom implementation.
+2. **Best practices and architecture guidance** — established patterns, official
+   recommendations, and documented trade-offs; use these when the built-in mechanism is
+   not enough or when choosing between several built-in options.
+3. **Vendor / library author repositories** — the GitHub repository, release notes, and
+   issues of the libraries the project already uses (e.g. Scalar, xUnit,
+   `Microsoft.Testing.Platform`), to confirm the supported integration/configuration.
+
+Cite the sources (links) in the change description or PR, and state explicitly why a
+custom solution was chosen when no built-in one fits.
+
+---
+
 ## Build & Run
 
 | Action | Command | Notes |

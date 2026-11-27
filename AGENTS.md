@@ -131,6 +131,9 @@ curl -X POST http://localhost:5080/api/v1/chunk/file \
 - `X-API-Key` validation is centralized in `SemanticApiKeyFilter` and applied to all semantic
   endpoints; do not duplicate it inside individual handlers.
 - The API inherits the same environment variables as the CLI (`TEXTCHUNKER_LLAMA_CPP_URL`, `TEXTCHUNKER_LLAMA_CPP_MODEL`, `TEXTCHUNKER_EMBEDDING_API_KEY`).
+- The API reads its configuration from `TEXTCHUNKER_*` environment variables and from
+  `appsettings.json` (environment variables win). `__` separates sections
+  (e.g. `TEXTCHUNKER_CHUNKING__MAXTEXTCHARS` → `Chunking:MaxTextChars`). See `docs/api.md`.
 
 ---
 

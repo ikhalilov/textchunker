@@ -17,7 +17,11 @@ dotnet publish src/TextChunker.Api -c Release -o out/api
 ./out/api/TextChunker.Api --urls http://0.0.0.0:5080
 ```
 
-Configuration (`appsettings.json` / environment variables):
+## Configuration
+
+Values are resolved with the following precedence (highest first):
+`TEXTCHUNKER_*` environment variables, then `appsettings.json` (including
+`appsettings.{Environment}.json`).
 
 | Key | Default | Purpose |
 |---|---|---|
@@ -28,6 +32,13 @@ Configuration (`appsettings.json` / environment variables):
 | `ApiDocs:OpenApiRoute` | `/openapi/{documentName}.json` | OpenAPI route (`{documentName}` is required) |
 | `ApiDocs:Title` | `TextChunker API` | documentation title |
 | Kestrel `MaxRequestBodySize` | 20 MB | request body size limit |
+
+### Environment variables
+
+Configuration is read from environment variables with the `TEXTCHUNKER_` prefix;
+`__` separates configuration sections (e.g. `TEXTCHUNKER_APIDOCS__ENABLED=false`,
+`TEXTCHUNKER_CHUNKING__MAXTEXTCHARS=10` → `Chunking:MaxTextChars`). Values set this
+way override `appsettings.json`.
 
 ## Versioning
 
